@@ -125,6 +125,7 @@ function startAssessmentFromResult(s){let previous=db.results.filter(r=>r.office
 function shell(type,active,title,desc,content){let target=type==='admin'?'adminApp':'controlApp';hideAll();let root=document.getElementById(target);root.classList.remove('hidden');let nav=type==='admin'?[['dashboard','▦','Dashboard'],['events','▣','Pengelola Kegiatan']]:[['dashboard','▦','Dashboard'],['quizzes','▤','Daftar Kuis'],['questions','☷','Kelola Soal'],['officers','♙','Kelola Petugas'],['results','▥','Rekap Nilai']];root.innerHTML=`
 
 <div class="app-layout"><aside class="sidebar"><div class="side-label">MENU UTAMA</div>
+<H3>SELAMAT DATANG KEMBALI</H3>
 <br></br>
 <div><button class="btn btn-outline" onclick="goHome()">Keluar</button></div>
 <br></br>
