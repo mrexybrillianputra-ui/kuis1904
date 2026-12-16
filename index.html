@@ -126,7 +126,6 @@ function shell(type,active,title,desc,content){let target=type==='admin'?'adminA
 
 <div class="app-layout"><aside class="sidebar"><div class="side-label">MENU UTAMA</div>
 <H3>SELAMAT DATANG KEMBALI</H3>
-<br></br>
 <div><button class="btn btn-outline" onclick="goHome()">Keluar</button></div>
 <br></br>
 ${nav.map(n=>`<div class="side-link ${active===n[0]?'active':''}" onclick="${type==='admin'?'adminPage':'controlPage'}('${n[0]}')"><b>${n[1]}</b>${n[2]}</div>`).join('')}</aside><main class="main"><div class="page-title"><div><h1>${title}</h1><p>${desc}</p></div></div>${content}</main></div>`}
