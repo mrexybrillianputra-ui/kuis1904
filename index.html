@@ -18,6 +18,8 @@
 </div>
 <div class="nav"><button class="btn btn-light" onclick="showLogin('control')">Control Center</button>
 <button class="btn btn-outline" onclick="showLogin('admin')">Admin</button></div></header>
+
+
 <div id="home" class="container">
 	<section class="hero"><div>
 		<div class="eyebrow">◈ BPS PROVINSI KEP. BANGKA BELITUNG</div>
@@ -25,6 +27,7 @@
 		<p>Sistem Informasi Asesmen Pemahaman Petugas membantu pelaksanaan pre-test, kuis, tugas, hingga post-test secara terpusat. Kerjakan asesmen dengan nyaman dan dapatkan hasil secara langsung.</p>
 		<div class="features"><span>Akses terkontrol</span>
 		<span>Hasil instan</span><span>Rekap terpusat</span></div></div>
+
 <div class="login-card">
 	<div class="card-head">
 		<h2>Mulai asesmen</h2>
@@ -44,6 +47,7 @@
 	</div><button class="btn btn-primary full" onclick="startAssessment()">Masuk dan mulai mengerjakan →</button>
 	<div class="notice">Pastikan nama dan jenis kuis sudah benar. Waktu pengerjaan dimulai setelah Anda masuk ke halaman soal.</div>
 	</div></section>
+
 <div class="footer">SIAP PETUGAS · Sistem Informasi Asesmen Pemahaman Petugas</div></div>
 <div id="loginView" class="container hidden"><div style="max-width:440px;margin:65px auto"><div class="login-card"><div class="card-head"><h2 id="loginTitle">Masuk</h2><p id="loginDesc">Masukkan kredensial untuk melanjutkan.</p></div><div id="adminFields"><div class="field"><label>Username</label><input id="loginUser" placeholder="Username"></div><div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Password"></div></div><div id="controlFields" class="hidden"><div class="field"><label>Kode akses Control Center</label><input id="controlCode" type="password" placeholder="Kode akses pengelola"></div></div><button class="btn btn-primary full" onclick="doLogin()">Masuk</button><button class="btn btn-outline full" style="margin-top:9px" onclick="goHome()">Kembali ke halaman utama</button><p class="muted small" style="margin-top:15px">Demo awal: admin / Admin123! · kode control: CONTROL123</p></div></div></div>
 <div id="adminApp" class="hidden"></div><div id="controlApp" class="hidden"></div><div id="quizApp" class="hidden"></div><div id="resultApp" class="hidden"></div>
@@ -64,7 +68,7 @@ const seed={
  {id:3,eventId:2,type:'Post-test',deadline:'2026-12-31T23:59',kkm:75,duration:20,is_active:true,questions:[
  {q:'Apa yang dimaksud dengan validasi data?',opts:['Proses memastikan data sesuai aturan dan logika','Menghapus data lama','Mengganti identitas petugas','Mengurutkan nama responden'],a:0,ex:'Validasi memeriksa kesesuaian data dengan aturan, rentang, dan konsistensi.'}]}
  ],
-
+ results:[],admin:{username:'admin',password:'Admin123!'},controlCode:'CONTROL123'
 };
 let db=loadDB(),role=null,loginMode='admin',quizState=null;
 function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){return structuredClone(seed)}}
@@ -100,7 +104,11 @@ function retryQuiz(){let s=quizState;startAssessmentFromResult(s)}
 function startAssessmentFromResult(s){let previous=db.results.filter(r=>r.officerId===s.officer.id&&r.quizId===s.quiz.id);if(previous.some(r=>r.score>=s.quiz.kkm)){toast('KKM sudah tercapai.');return}quizState={...s,answers:{},index:0,start:Date.now(),duration:s.quiz.duration*60,attempt:previous.length+1};renderQuiz()}
 function shell(type,active,title,desc,content){let target=type==='admin'?'adminApp':'controlApp';hideAll();let root=document.getElementById(target);root.classList.remove('hidden');let nav=type==='admin'?[['dashboard','▦','Dashboard'],['events','▣','Pengelola Kegiatan']]:[['dashboard','▦','Dashboard'],['quizzes','▤','Daftar Kuis'],['questions','☷','Kelola Soal'],['officers','♙','Kelola Petugas'],['results','▥','Rekap Nilai']];root.innerHTML=`
 
-<div class="app-layout"><aside class="sidebar"><div class="side-label">SELAMAT DATANG</div>
+
+
+
+
+<div class="app-layout"><aside class="sidebar"><div class="side-label">MENU UTAMA</div>
 <br></br>
 <div><button class="btn btn-outline" onclick="goHome()">Keluar</button></div>
 <br></br>
