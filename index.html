@@ -68,7 +68,7 @@ const seed={
  {id:3,eventId:2,type:'Post-test',deadline:'2026-12-31T23:59',kkm:75,duration:20,is_active:true,questions:[
  {q:'Apa yang dimaksud dengan validasi data?',opts:['Proses memastikan data sesuai aturan dan logika','Menghapus data lama','Mengganti identitas petugas','Mengurutkan nama responden'],a:0,ex:'Validasi memeriksa kesesuaian data dengan aturan, rentang, dan konsistensi.'}]}
  ],
- results:[],admin:{username:'admin',password:'Admin123!'},controlCode:'CONTROL123'
+
 };
 let db=loadDB(),role=null,loginMode='admin',quizState=null;
 function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){return structuredClone(seed)}}
