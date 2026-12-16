@@ -100,14 +100,7 @@ function retryQuiz(){let s=quizState;startAssessmentFromResult(s)}
 function startAssessmentFromResult(s){let previous=db.results.filter(r=>r.officerId===s.officer.id&&r.quizId===s.quiz.id);if(previous.some(r=>r.score>=s.quiz.kkm)){toast('KKM sudah tercapai.');return}quizState={...s,answers:{},index:0,start:Date.now(),duration:s.quiz.duration*60,attempt:previous.length+1};renderQuiz()}
 function shell(type,active,title,desc,content){let target=type==='admin'?'adminApp':'controlApp';hideAll();let root=document.getElementById(target);root.classList.remove('hidden');let nav=type==='admin'?[['dashboard','▦','Dashboard'],['events','▣','Pengelola Kegiatan']]:[['dashboard','▦','Dashboard'],['quizzes','▤','Daftar Kuis'],['questions','☷','Kelola Soal'],['officers','♙','Kelola Petugas'],['results','▥','Rekap Nilai']];root.innerHTML=`
 
-<div class="app-layout">
-    <aside class="sidebar">
-        <div class="side-label" id="welcomeUser">
-            SELAMAT DATANG KEMBALI
-        </div>
-    </aside>
-</div>
-
+<div class="app-layout"><aside class="sidebar"><div class="side-label">SELAMAT DATANG</div>
 <br></br>
 <div><button class="btn btn-outline" onclick="goHome()">Keluar</button></div>
 <br></br>
