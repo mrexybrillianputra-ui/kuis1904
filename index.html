@@ -5,22 +5,6 @@
 <title>SIAP PETUGAS — Sistem Asesmen Petugas</title>
 <script>
 
-document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-});
-document.addEventListener('keydown', function(e) {
-    const key = e.key.toLowerCase();
-
-    if (
-        (e.ctrlKey && key === 'u') ||
-        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
-        key === 'f12'
-    ) {
-        e.preventDefault();
-        e.stopPropagation();
-        return false;
-    }
-});
 </script>
 	
 <style>
