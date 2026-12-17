@@ -1,2 +1,0 @@
-@extends('layouts.app')
-@section('content')<main class="container"><section class="panel"><h1>Asesmen tersedia</h1><p>Petugas: <b>{{ $petugas->nama }}</b></p>@forelse($kuis as $q)<article style="padding:15px;border-bottom:1px solid #e5ebf3"><h3>{{ $q->jenis }}</h3><p>KKM {{ $q->kkm }} · Durasi {{ $q->durasi_menit }} menit · {{ $q->soal->count() }} soal</p><p class="muted">Halaman pengerjaan soal belum termasuk dalam starter ini.</p></article>@empty<p>Belum ada kuis aktif pada kegiatan ini.</p>@endforelse</section></main>@endsection

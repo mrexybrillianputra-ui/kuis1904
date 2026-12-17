@@ -1,2 +1,0 @@
-@extends('layouts.app')
-@section('content')<main class="container"><section class="panel"><h1>Dashboard Administrator</h1><p>Total kegiatan: <b>{{ $jumlah }}</b></p><a class="btn primary" href="{{ route('admin.kegiatan.index') }}">Kelola kegiatan & kode akses</a><form method="post" action="{{ route('logout') }}" style="display:inline">@csrf<button class="btn outline">Logout</button></form></section></main>@endsection
